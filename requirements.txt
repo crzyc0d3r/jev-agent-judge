@@ -1,0 +1,5 @@
+# Core runner uses only the standard library.
+# Optional: Opik experiment logging
+opik>=2.2
+# Tests
+pytest>=8
