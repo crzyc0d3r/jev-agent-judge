@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="831" height="1239" viewBox="0 0 831 1239" role="img" aria-labelledby="title description">
+  <title id="title">Agent evaluation with Jev · Architecture and data flow</title>
+  <desc id="description">refund_traces.jsonl frozen synthetic traces → runner.load_cases validate schema. runner.load_cases validate schema → checks.hard_checks exact rules. checks.hard_checks exact rules → verdict: fail judge not called (fail). checks.hard_checks exact rules → rubric.build_state allowlisted evidence only (pass). rubric.build_state allowlisted evidence only → Jev API POST /v1/systemone 4 typed questions, 1 request. rubric.build_state allowlisted evidence only → demo.demo_evaluate hand-written fixtures (demo mode). Jev API POST /v1/systemone 4 typed questions, 1 request → validation.validate_response. demo.demo_evaluate hand-written fixtures → validation.validate_response. validation.validate_response → scoring.to_scores normalise to 0-1. scoring.to_scores normalise to 0-1 → scoring.route. scoring.route → pass. scoring.route → review. scoring.route → fail. scoring.to_scores normalise to 0-1 → Opik experiment opik_eval.JevSupportMetric. checks.signals regex heuristics → Opik experiment opik_eval.JevSupportMetric.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-eye" class="glyph"><path d="M2 24Q24-8 46 24 24 56 2 24Z"/><circle cx="24" cy="24" r="8"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-stop" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m17 17 14 14m0-14L17 31"/></g>
+  </defs>
+  <rect x="1" y="1" width="829" height="1237" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M194,76.29 C194,86.52 194,97.8 194,108.68" class="edge-bg"/><path d="M194,76.29 C194,86.52 194,97.8 194,108.68" class="edge"/><polygon class="arrow" points="197.61,108.39 194,118.69 190.4,108.39"/></g>
+    <g class="gray"><path d="M194,199.29 C194,209.53 194,220.81 194,231.68" class="edge-bg"/><path d="M194,199.29 C194,209.53 194,220.81 194,231.68" class="edge"/><polygon class="arrow" points="197.61,231.39 194,241.69 190.4,231.39"/></g>
+    <g class="red"><path d="M175.13,322.2 C162.85,346.4 146.69,378.26 133.3,404.64" class="edge-bg"/><path d="M175.13,322.2 C162.85,346.4 146.69,378.26 133.3,404.64" class="edge"/><polygon class="arrow" points="136.63,406.04 128.76,413.59 130.2,402.77"/></g>
+    <g class="green"><path d="M232.19,322.2 C254.34,343.78 282.74,371.45 307.84,395.9" class="edge-bg"/><path d="M232.19,322.2 C254.34,343.78 282.74,371.45 307.84,395.9" class="edge"/><polygon class="arrow" points="310.32,393.28 315.19,403.05 305.29,398.45"/></g>
+    <g class="gray"><path d="M331.92,505.08 C315.63,527 296.06,553.34 278.15,577.46" class="edge-bg"/><path d="M331.92,505.08 C315.63,527 296.06,553.34 278.15,577.46" class="edge"/><polygon class="arrow" points="281.16,579.44 272.13,585.56 275.38,575.14"/></g>
+    <g class="violet"><path d="M404.08,505.08 C425.78,534.28 453.29,571.32 474.98,600.51" class="edge-bg"/><path d="M404.08,505.08 C425.78,534.28 453.29,571.32 474.98,600.51" class="edge dash"/><polygon class="arrow" points="477.68,598.1 480.93,608.52 471.89,602.4"/></g>
+    <g class="gray"><path d="M286.04,711.19 C298.6,723.57 311.58,736.36 323.38,747.99" class="edge-bg"/><path d="M286.04,711.19 C298.6,723.57 311.58,736.36 323.38,747.99" class="edge"/><polygon class="arrow" points="325.79,745.3 330.59,755.1 320.72,750.44"/></g>
+    <g class="gray"><path d="M472.79,688.15 C453.92,706.5 431.04,728.74 411.39,747.84" class="edge-bg"/><path d="M472.79,688.15 C453.92,706.5 431.04,728.74 411.39,747.84" class="edge"/><polygon class="arrow" points="414.17,750.17 404.27,754.77 409.14,745"/></g>
+    <g class="gray"><path d="M367,826.21 C367,836.27 367,847.55 367,858.51" class="edge-bg"/><path d="M367,826.21 C367,836.27 367,847.55 367,858.51" class="edge"/><polygon class="arrow" points="370.61,858.35 367,868.65 363.4,858.35"/></g>
+    <g class="gray"><path d="M358.99,949.29 C356.5,960.87 353.72,973.79 351.11,985.94" class="edge-bg"/><path d="M358.99,949.29 C356.5,960.87 353.72,973.79 351.11,985.94" class="edge"/><polygon class="arrow" points="354.66,986.57 348.98,995.88 347.61,985.06"/></g>
+    <g class="gray"><path d="M291.89,1068.22 C272.26,1081.49 249.44,1096.92 228.78,1110.89" class="edge-bg"/><path d="M291.89,1068.22 C272.26,1081.49 249.44,1096.92 228.78,1110.89" class="edge"/><polygon class="arrow" points="231.05,1113.72 220.49,1116.5 227.01,1107.74"/></g>
+    <g class="gray"><path d="M341,1068.22 C341,1079.58 341,1092.52 341,1104.77" class="edge-bg"/><path d="M341,1068.22 C341,1079.58 341,1092.52 341,1104.77" class="edge"/><polygon class="arrow" points="344.61,1104.47 341,1114.77 337.4,1104.47"/></g>
+    <g class="gray"><path d="M390.11,1068.22 C409.74,1081.49 432.56,1096.92 453.22,1110.89" class="edge-bg"/><path d="M390.11,1068.22 C409.74,1081.49 432.56,1096.92 453.22,1110.89" class="edge"/><polygon class="arrow" points="454.99,1107.74 461.51,1116.5 450.95,1113.72"/></g>
+    <g class="gray"><path d="M445.63,949.46 C472.17,962.1 502.02,976.32 529.47,989.4" class="edge-bg"/><path d="M445.63,949.46 C472.17,962.1 502.02,976.32 529.47,989.4" class="edge"/><polygon class="arrow" points="531.01,986.14 538.75,993.82 527.9,992.65"/></g>
+    <g class="gray"><path d="M621,949.29 C621,959.53 621,970.81 621,981.68" class="edge-bg"/><path d="M621,949.29 C621,959.53 621,970.81 621,981.68" class="edge"/><polygon class="arrow" points="624.61,981.39 621,991.69 617.4,981.39"/></g>
+    <g class="ink"><rect class="node" x="58" y="0" width="272" height="76" rx="14"/><circle class="well" cx="89" cy="38" r="20"/><use xlink:href="#i-db" transform="translate(75.8,24.8) scale(.55)"/><text x="215" y="32.5" class="main">refund_traces.jsonl</text><text x="215" y="55.5" class="sub">frozen synthetic traces</text></g>
+    <g class="violet"><rect class="node" x="79" y="123" width="230" height="76" rx="14"/><circle class="well" cx="110" cy="161" r="20"/><use xlink:href="#i-shield" transform="translate(96.8,147.8) scale(.55)"/><text x="215" y="155.5" class="main">runner.load_cases</text><text x="215" y="178.5" class="sub">validate schema</text></g>
+    <g class="amber"><rect class="node" x="72" y="246" width="244" height="76" rx="14"/><circle class="well" cx="103" cy="284" r="20"/><use xlink:href="#i-split" transform="translate(89.8,270.8) scale(.55)"/><text x="215" y="278.5" class="main">checks.hard_checks</text><text x="215" y="301.5" class="sub">exact rules</text></g>
+    <g class="violet"><rect class="node" x="0" y="417.5" width="216" height="76" rx="14"/><circle class="well" cx="31" cy="455.5" r="20"/><use xlink:href="#i-scale" transform="translate(17.8,442.3) scale(.55)"/><text x="129" y="450" class="main">verdict: fail</text><text x="129" y="473" class="sub">judge not called</text></g>
+    <g class="violet"><rect class="node" x="242.5" y="406" width="251" height="99" rx="14"/><circle class="well" cx="273.5" cy="455.5" r="20"/><use xlink:href="#i-shield" transform="translate(260.3,442.3) scale(.55)"/><text x="389" y="438.5" class="main">rubric.build_state</text><text x="389" y="461.5" class="sub">allowlisted evidence</text><text x="389" y="484.5" class="sub">only</text></g>
+    <g class="amber"><rect class="node" x="97.5" y="589" width="255" height="122" rx="14"/><circle class="well" cx="128.5" cy="650" r="20"/><use xlink:href="#i-split" transform="translate(115.3,636.8) scale(.55)"/><text x="246" y="621.5" class="main">Jev API</text><text x="246" y="644.5" class="sub">POST /v1/systemone</text><text x="246" y="667.5" class="sub">4 typed questions, 1</text><text x="246" y="690.5" class="sub">request</text></g>
+    <g class="violet"><rect class="node" x="379.5" y="612" width="263" height="76" rx="14"/><circle class="well" cx="410.5" cy="650" r="20"/><use xlink:href="#i-scale" transform="translate(397.3,636.8) scale(.55)"/><text x="532" y="644.5" class="main">demo.demo_evaluate</text><text x="532" y="667.5" class="sub">hand-written fixtures</text></g>
+    <g class="violet"><rect class="node" x="206.5" y="758" width="321" height="68" rx="14"/><circle class="well" cx="237.5" cy="792" r="20"/><use xlink:href="#i-shield" transform="translate(224.3,778.8) scale(.55)"/><text x="388" y="798" class="main">validation.validate_response</text></g>
+    <g class="green"><rect class="node" x="254.5" y="873" width="225" height="76" rx="14"/><circle class="well" cx="285.5" cy="911" r="20"/><use xlink:href="#i-scale" transform="translate(272.3,897.8) scale(.55)"/><text x="388" y="905.5" class="main">scoring.to_scores</text><text x="388" y="928.5" class="sub">normalise to 0-1</text></g>
+    <g class="amber"><rect class="node" x="245.5" y="1000" width="191" height="68" rx="14"/><circle class="well" cx="276.5" cy="1034" r="20"/><use xlink:href="#i-split" transform="translate(263.3,1020.8) scale(.55)"/><text x="362" y="1040" class="main">scoring.route</text></g>
+    <g class="green"><rect class="node" x="95" y="1119" width="146" height="68" rx="14"/><circle class="well" cx="126" cy="1153" r="20"/><use xlink:href="#i-check" transform="translate(112.8,1139.8) scale(.55)"/><text x="189" y="1159" class="main">pass</text></g>
+    <g class="violet"><rect class="node" x="268" y="1119" width="146" height="68" rx="14"/><circle class="well" cx="299" cy="1153" r="20"/><use xlink:href="#i-eye" transform="translate(285.8,1139.8) scale(.55)"/><text x="362" y="1159" class="main">review</text></g>
+    <g class="red"><rect class="node" x="441" y="1119" width="146" height="68" rx="14"/><circle class="well" cx="472" cy="1153" r="20"/><use xlink:href="#i-stop" transform="translate(458.8,1139.8) scale(.55)"/><text x="535" y="1159" class="main">fail</text></g>
+    <g class="green"><rect class="node" x="463.5" y="996" width="315" height="76" rx="14"/><circle class="well" cx="494.5" cy="1034" r="20"/><use xlink:href="#i-db" transform="translate(481.3,1020.8) scale(.55)"/><text x="642" y="1028.5" class="main">Opik experiment</text><text x="642" y="1051.5" class="sub">opik_eval.JevSupportMetric</text></g>
+    <g class="ink"><rect class="node" x="515" y="873" width="212" height="76" rx="14"/><circle class="well" cx="546" cy="911" r="20"/><use xlink:href="#i-doc" transform="translate(532.8,897.8) scale(.55)"/><text x="642" y="905.5" class="main">checks.signals</text><text x="642" y="928.5" class="sub">regex heuristics</text></g>
+    <g class="red"><rect class="pill" x="165.23" y="349" width="46" height="30" rx="10"/><text x="188.23" y="369.6" class="badge">fail</text></g>
+    <g class="green"><rect class="pill" x="295.42" y="349" width="56" height="30" rx="10"/><text x="323.42" y="369.6" class="badge">pass</text></g>
+    <g class="violet"><rect class="pill" x="452.06" y="532" width="116" height="30" rx="10"/><text x="510.06" y="552.6" class="badge">demo mode</text></g>
+  </g>
+</svg>
