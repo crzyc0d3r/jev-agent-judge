@@ -1,4 +1,4 @@
-# jev-agent-judge
+# Agent evaluation with Jev
 
 Evaluate a refund-support agent's recorded runs with **Jev** — a model that answers a fixed set of typed questions about some state and returns numbers your code can use directly — and record every judgment as an **Opik** experiment.
 
@@ -30,24 +30,7 @@ This is **post-run** evaluation of frozen traces. It does not authorize refunds 
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    D[(refund_traces.jsonl<br/>frozen synthetic traces)] --> L[runner.load_cases<br/>validate schema]
-    L --> H{checks.hard_checks<br/>exact rules}
-    H -- fail --> F[verdict: fail<br/>judge not called]
-    H -- pass --> S[rubric.build_state<br/>allowlisted evidence only]
-    S --> J{{Jev API<br/>POST /v1/systemone<br/>4 typed questions, 1 request}}
-    S -. demo mode .-> X[demo.demo_evaluate<br/>hand-written fixtures]
-    J --> V[validation.validate_response]
-    X --> V
-    V --> M[scoring.to_scores<br/>normalise to 0-1]
-    M --> R{scoring.route}
-    R --> P[pass]
-    R --> RV[review]
-    R --> FL[fail]
-    M --> O[(Opik experiment<br/>opik_eval.JevSupportMetric)]
-    C[checks.signals<br/>regex heuristics] --> O
-```
+![Agent evaluation with Jev · Architecture and data flow](docs/architecture.svg)
 
 ## Code map
 
@@ -90,7 +73,7 @@ How the pieces fit: `runner.py` and `opik_eval.py` are the two entry points. Bot
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e '.[dev]'
+python -m pip install -e '.[dev]'
 
 # 1. Offline demo: no network, hand-written fixture scores
 python -m jev_eval.runner
@@ -101,7 +84,7 @@ export TYPESAFE_API_KEY="your-key"        # placeholder; never commit keys
 python -m jev_eval.runner --mode live
 
 # 3. Live Jev + Opik experiment
-pip install -e '.[opik]'
+python -m pip install -e '.[opik]'
 opik configure                            # Opik Cloud or a self-hosted Opik server
 python -m jev_eval.opik_eval --project jev-support-judge
 ```
